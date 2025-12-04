@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wall Clock</title>
+  <link rel="stylesheet" href="Clock.css"
+</head>
+<body>
+  <style>
+    *{
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+
+}
+body{
+  background-color: #d5e4f4;
+  display: flex; 
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.container{
+  position: relative;
+  background-color: #9e0f71;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 25px 25px 75px rgba(0,0,0,0.75), 10px 10px 70px rgba(0,0,0,0.25),
+  inset 5px 5px 10px rgba(0, 0, 0, 0.5),
+  inset 5px 5px 20px rgba(255,255,255,0.2),
+  inset -5px -5px 15px rgba(0,0,0,0.75);
+  border-top-left-radius: 10%;
+  border-top-right-radius: 30%;
+  border-bottom-left-radius: 50%;
+  border-bottom-right-radius: 10%;
+}
+.clock{
+  position: relative;
+  width: 450px;
+  height: 450px;
+  background: #49025b;
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 10px 50px 70px rgba(0, 0, 0, 0.25),
+  inset 5px 5px 10px rgba(0, 0, 0, 0.5),
+  inset 5px 5px 20px rgba(255,255,255,0.2),
+  inset -5px -5px 15px rgba(0,0,0,0.75);
+}
+.clock::before{
+  content:'';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgb(0, 0, 0);
+  background: #fff;
+  border-radius: 50px;
+}
+.clock span{
+  position: absolute;
+  inset: 20px;
+  color: #fff;
+  text-align: center;
+  transform: rotate(calc(30deg * var(--i)));
+}
+.clock span b{
+  font-size: 2em;
+  font-weight: 600;
+  display: inline-block;
+  transform: rotate(calc(-30deg * var(--i)));
+}
+.circle{
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.circle1{
+  border-radius: 50%;
+  background: hsla(0, 0%, 0%, 0.471);
+}
+.circle i{
+  position: absolute;
+  width: 6px;
+  height: 38%;
+  background: var(--clr);
+  opacity: 0.75;
+  transform-origin: bottom;
+  transform: scaleY(0.5);
+}
+.circle:nth-child(1) i{
+  width: 2px;
+}
+.circle:nth-child(2) i{
+  width: 6px;
+}
+.circle2{
+  width: 240px;
+  height: 240px;
+}
+.circle3{
+  width: 180px;
+  height: 180px;
+}
+.circle::before{
+  content:'';
+  position: absolute;
+  top: -8.5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--clr);
+  box-shadow: 0 0 20px var(--clr),
+  0 0 60px var(--clr);
+}
+  </style>
+  <div class="container">
+    <div class="clock">
+
+      <div class="circle circle1" style="--clr:#ffffff;" id="sc"><i></i></div>
+      <div class="circle circle2" style="--clr:#ffff00;" id="mn"><i></i></div>
+      <div class="circle circle3" style="--clr:#ff0000;" id="hr"><i></i></div>
+
+
+      <span style="--i:1;"><b>1</b></span>
+      <span style="--i:2;"><b>2</b></span>
+      <span style="--i:3;"><b>3</b></span>
+      <span style="--i:4;"><b>4</b></span>
+      <span style="--i:5;"><b>5</b></span>
+      <span style="--i:6;"><b>6</b></span>
+      <span style="--i:7;"><b>7</b></span>
+      <span style="--i:8;"><b>8</b></span>
+      <span style="--i:9;"><b>9</b></span>
+      <span style="--i:10;"><b>10</b></span>
+      <span style="--i:11;"><b>11</b></span>
+      <span style="--i:12;"><b>12</b></span>
+      
+
+    </div>
+  </div>
+  <script>
+    let hr = document.querySelector('#hr');
+    let mn = document.querySelector('#mn');
+    let sc = document.querySelector('#sc');
+
+    setInterval(()=>{
+    let day = new Date();
+    let hh = day.getHours()*30;
+    let mm = day.getMinutes()*6;
+    let ss = day.getSeconds()*6;
+
+    hr.style.transform = `rotateZ(${hh+(mm/12)}deg)`;
+    mn.style.transform = `rotateZ(${mm}deg)`;
+    sc.style.transform = `rotateZ(${ss}deg)`;
+
+  })
+  
+  </script>
+</body>
+</html>
